@@ -1,0 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #17241d;
+  background: #f4f6f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-weight: 400;
+  font-smooth: always;
+  --green: #27764f;
+  --muted: #748078;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.topbar { height: 76px; padding: 0 max(6vw, 24px); display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid #e8ece7; }
+.brand { border: 0; padding: 0; display: flex; align-items: center; gap: 10px; background: none; font: 800 21px Manrope, sans-serif; letter-spacing: -1px; color: #17241d; }
+.brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--green); color: white; font-size: 17px; }
+.topbar-note, .muted { color: var(--muted); }
+.content { width: min(1120px, calc(100% - 48px)); margin: 54px auto; flex: 1; }
+h1, h2 { font-family: Manrope, sans-serif; letter-spacing: -1px; }
+h1 { margin: 5px 0 24px; font-size: clamp(32px, 5vw, 44px); }
+h2 { margin: 0 0 18px; font-size: 20px; }
+.eyebrow { margin: 0; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 1.4px; }
+.page-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+.card { padding: 24px; background: #fff; border: 1px solid #e8ece7; border-radius: 16px; box-shadow: 0 8px 26px #1c33200a; }
+.form-stack { display: flex; flex-direction: column; gap: 16px; }
+label { display: flex; flex-direction: column; gap: 7px; color: #44524a; font-size: 13px; font-weight: 600; }
+input, select { min-width: 0; width: 100%; padding: 11px 12px; color: #17241d; border: 1px solid #dfe5df; border-radius: 8px; background: #fff; outline: none; }
+input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px #27764f1c; }
+button[type="submit"] { padding: 12px 16px; border: 0; border-radius: 8px; color: white; background: var(--green); font-weight: 700; }
+button[type="submit"]:disabled { opacity: .5; cursor: not-allowed; }
+.group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.group-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; text-align: left; color: inherit; background: #fff; border: 1px solid #e8ece7; border-radius: 12px; }
+.group-card:hover { border-color: #9dc3ab; transform: translateY(-1px); }
+.group-card span { color: var(--muted); font-size: 12px; }
+fieldset { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; border: 0; }
+legend { margin-bottom: 9px; color: #44524a; font-size: 13px; font-weight: 600; }
+.check-label { flex-direction: row; align-items: center; }
+.check-label input { width: auto; accent-color: var(--green); }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.balance-list, .settlement-list { display: flex; flex-direction: column; gap: 13px; margin: 0; padding: 0; list-style: none; }
+.balance-list li { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.balance-list small { display: block; margin-top: 4px; color: var(--muted); font-weight: 400; }
+.positive { color: var(--green); }
+.negative { color: #b95449; }
+.settlement-list li { color: #536057; line-height: 1.6; }
+.expense-history { margin-top: 18px; }
+.text-button { padding: 0; color: var(--green); border: 0; background: transparent; font-weight: 700; }
+.group-heading { margin-top: 22px; }
+.group-heading h1 { margin-bottom: 4px; }
+.group-heading .muted { margin-top: 5px; }
+.error { color: #a53d33; font-size: 13px; }
+footer { padding: 22px; text-align: center; color: var(--muted); font-size: 12px; }
+@media (max-width: 720px) {
+  .content { margin: 32px auto; }
+  .page-grid, .detail-grid { grid-template-columns: 1fr; gap: 22px; }
+  .topbar-note { font-size: 12px; }
+}
