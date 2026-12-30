@@ -1,0 +1,33 @@
+# Logowe
+
+A small shared-expense starter with a FastAPI API and React/TypeScript frontend.
+
+## Requirements
+
+- Python 3.10 or later
+- Node.js 20.19+ or 22.12+
+
+## Run locally
+
+In one terminal, start the API:
+
+```sh
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+In another terminal, start the frontend:
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+The UI runs at `http://localhost:5173`; the API docs are at
+`http://localhost:8000/docs`. SQLite is used by default, and its database file
+is created in the backend working directory. To run backend tests, activate the
+backend virtual environment and run `pytest` from `backend/`.
