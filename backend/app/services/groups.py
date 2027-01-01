@@ -12,6 +12,7 @@ def create_group(
     name: str,
     members: list[str],
     currency: CurrencyCode = CurrencyCode.USD,
+    owner_id: int,
 ) -> Group:
     cleaned_name = name.strip()
     if not cleaned_name:
@@ -27,4 +28,5 @@ def create_group(
         name=cleaned_name,
         members=cleaned_members,
         currency=currency.value,
+        owner_id=owner_id,
     )

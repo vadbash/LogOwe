@@ -1,4 +1,4 @@
-from sqlalchemy import JSON, String
+from sqlalchemy import ForeignKey, JSON, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -15,4 +15,9 @@ class Group(Base):
         nullable=False,
         default="USD",
         server_default="USD",
+    )
+    owner_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", name="fk_groups_owner_id_users"),
+        nullable=True,
+        index=True,
     )

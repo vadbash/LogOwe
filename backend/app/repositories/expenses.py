@@ -20,3 +20,18 @@ def list_for_group(db: Session, group_id: int) -> list[Expense]:
             .order_by(Expense.id)
         )
     )
+
+
+def get(db: Session, expense_id: int) -> Expense | None:
+    return db.get(Expense, expense_id)
+
+
+def save(db: Session, expense: Expense) -> Expense:
+    db.commit()
+    db.refresh(expense)
+    return expense
+
+
+def delete(db: Session, expense: Expense) -> None:
+    db.delete(expense)
+    db.commit()
