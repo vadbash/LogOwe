@@ -3,6 +3,11 @@
 A small shared-expense starter with a FastAPI API and React/TypeScript frontend.
 Each group uses one currency: USD, EUR, PLN, or UAH. Currency conversion is not
 performed.
+Accounts use a unique username and password. Passwords are stored as Argon2id
+hashes; login sessions use HttpOnly cookies. Groups belong to their creator
+and can be shared with other registered users by username. Collaborators can
+manage group access, participants, and expenses.
+Groups created before accounts are assigned to the first account that registers.
 
 ## Requirements
 
@@ -34,3 +39,5 @@ The UI runs at `http://localhost:5173`; the API docs are at
 `http://localhost:8000/docs`. SQLite is used by default, and its database file
 is created in the backend working directory. To run backend tests, activate the
 backend virtual environment and run `pytest` from `backend/`.
+
+For HTTPS deployments, set `COOKIE_SECURE=true` before starting the API.
