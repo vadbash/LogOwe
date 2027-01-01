@@ -9,6 +9,25 @@ and can be shared with other registered users by username. Collaborators can
 manage group access, participants, and expenses.
 Groups created before accounts are assigned to the first account that registers.
 
+## Screenshots
+
+### Sign in
+
+![Logowe sign-in page](docs/screenshots/login.png)
+
+### Groups dashboard
+
+![Logowe groups dashboard](docs/screenshots/groups.png)
+
+### Shared group access
+
+![Group collaborators, expense participants, and recent expenses](docs/screenshots/shared_space.png)
+
+### Expense splitting and suggested settlements
+
+![Group expense form, balances, and suggested settlements](docs/screenshots/expenses.png)
+
+
 ## Requirements
 
 - Python 3.10 or later
