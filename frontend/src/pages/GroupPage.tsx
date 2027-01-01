@@ -4,6 +4,7 @@ import type { Expense, Group, GroupSummary } from "../types";
 import { BalanceSummary } from "../components/BalanceSummary";
 import { ExpenseForm } from "../components/ExpenseForm";
 import { SettlementList } from "../components/SettlementList";
+import { formatCurrency } from "../utils/currency";
 
 interface GroupPageProps {
   group: Group;
@@ -52,8 +53,13 @@ export function GroupPage({ group, onBack }: GroupPageProps) {
       <div className="detail-grid">
         <ExpenseForm group={group} onSubmit={addExpense} />
         <div className="form-stack">
-          {summary && <BalanceSummary summary={summary} />}
-          {summary && <SettlementList settlements={summary.settlements} />}
+          {summary && <BalanceSummary summary={summary} currency={group.currency} />}
+          {summary && (
+            <SettlementList
+              settlements={summary.settlements}
+              currency={group.currency}
+            />
+          )}
         </div>
       </div>
       <section className="card expense-history">
@@ -66,7 +72,7 @@ export function GroupPage({ group, onBack }: GroupPageProps) {
                   <strong>{expense.description}</strong>
                   <small>Paid by {expense.paid_by}</small>
                 </span>
-                <strong>{Number(expense.amount).toFixed(2)}</strong>
+                <strong>{formatCurrency(expense.amount, group.currency)}</strong>
               </li>
             ))}
           </ul>

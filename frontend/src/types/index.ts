@@ -1,7 +1,21 @@
+export const CURRENCIES = [
+  { code: "USD", name: "US Dollar" },
+  { code: "EUR", name: "Euro" },
+  { code: "PLN", name: "Polish złoty" },
+  { code: "UAH", name: "Ukrainian hryvnia" },
+] as const;
+
+export type CurrencyCode = (typeof CURRENCIES)[number]["code"];
+
+export function isCurrencyCode(value: string): value is CurrencyCode {
+  return CURRENCIES.some(({ code }) => code === value);
+}
+
 export interface Group {
   id: number;
   name: string;
   members: string[];
+  currency: CurrencyCode;
 }
 
 export interface Expense {
@@ -26,6 +40,7 @@ export interface Settlement {
 
 export interface GroupSummary {
   group_id: number;
+  currency: CurrencyCode;
   balances: Balance[];
   settlements: Settlement[];
 }

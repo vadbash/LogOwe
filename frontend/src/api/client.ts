@@ -1,4 +1,4 @@
-import type { Expense, Group, GroupSummary } from "../types";
+import type { CurrencyCode, Expense, Group, GroupSummary } from "../types";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
@@ -19,10 +19,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   groups: () => request<Group[]>("/api/groups"),
   group: (id: number) => request<Group>(`/api/groups/${id}`),
-  createGroup: (name: string, members: string[]) =>
+  createGroup: (name: string, members: string[], currency: CurrencyCode) =>
     request<Group>("/api/groups", {
       method: "POST",
-      body: JSON.stringify({ name, members }),
+      body: JSON.stringify({ name, members, currency }),
     }),
   expenses: (groupId: number) =>
     request<Expense[]>(`/api/expenses/group/${groupId}`),

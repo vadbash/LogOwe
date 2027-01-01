@@ -1,10 +1,12 @@
-import type { Settlement } from "../types";
+import type { CurrencyCode, Settlement } from "../types";
+import { formatCurrency } from "../utils/currency";
 
 interface SettlementListProps {
   settlements: Settlement[];
+  currency: CurrencyCode;
 }
 
-export function SettlementList({ settlements }: SettlementListProps) {
+export function SettlementList({ settlements, currency }: SettlementListProps) {
   return (
     <section className="card">
       <h2>Suggested settlements</h2>
@@ -14,7 +16,7 @@ export function SettlementList({ settlements }: SettlementListProps) {
             <li key={`${settlement.payer}-${settlement.recipient}-${index}`}>
               <strong>{settlement.payer}</strong> pays{" "}
               <strong>{settlement.recipient}</strong>{" "}
-              <strong>{Number(settlement.amount).toFixed(2)}</strong>
+              <strong>{formatCurrency(settlement.amount, currency)}</strong>
             </li>
           ))}
         </ul>

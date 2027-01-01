@@ -1,6 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../api/client";
-import type { Group } from "../types";
+import {
+  CURRENCIES,
+  isCurrencyCode,
+  type CurrencyCode,
+  type Group,
+} from "../types";
 
 interface HomePageProps {
   onSelectGroup: (group: Group) => void;
@@ -10,6 +15,7 @@ export function HomePage({ onSelectGroup }: HomePageProps) {
   const [groups, setGroups] = useState<Group[]>([]);
   const [name, setName] = useState("");
   const [members, setMembers] = useState("");
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
   const [error, setError] = useState("");
 
   async function refreshGroups() {
@@ -32,10 +38,12 @@ export function HomePage({ onSelectGroup }: HomePageProps) {
       const group = await api.createGroup(
         name.trim(),
         members.split(",").map((member) => member.trim()).filter(Boolean),
+        currency,
       );
       setGroups((current) => [...current, group]);
       setName("");
       setMembers("");
+      setCurrency("USD");
       onSelectGroup(group);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not create group.");
@@ -57,7 +65,7 @@ export function HomePage({ onSelectGroup }: HomePageProps) {
                 onClick={() => onSelectGroup(group)}
               >
                 <strong>{group.name}</strong>
-                <span>{group.members.join(" · ")}</span>
+                <span>{group.currency} · {group.members.join(" · ")}</span>
               </button>
             ))}
           </div>
@@ -85,6 +93,24 @@ export function HomePage({ onSelectGroup }: HomePageProps) {
             onChange={(event) => setMembers(event.target.value)}
             placeholder="Alex, Blair, Casey"
           />
+        </label>
+        <label>
+          Group currency
+          <select
+            value={currency}
+            onChange={(event) => {
+              const value = event.target.value;
+              if (isCurrencyCode(value)) {
+                setCurrency(value);
+              }
+            }}
+          >
+            {CURRENCIES.map(({ code, name: currencyName }) => (
+              <option key={code} value={code}>
+                {code} — {currencyName}
+              </option>
+            ))}
+          </select>
         </label>
         <button type="submit">Create group</button>
       </form>

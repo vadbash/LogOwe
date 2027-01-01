@@ -51,7 +51,7 @@ export function ExpenseForm({ group, onSubmit }: ExpenseFormProps) {
         />
       </label>
       <label>
-        Amount
+        Amount ({group.currency})
         <input
           required
           min="0.01"

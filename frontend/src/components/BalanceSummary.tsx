@@ -1,10 +1,12 @@
-import type { GroupSummary } from "../types";
+import type { CurrencyCode, GroupSummary } from "../types";
+import { formatCurrency } from "../utils/currency";
 
 interface BalanceSummaryProps {
   summary: GroupSummary;
+  currency: CurrencyCode;
 }
 
-export function BalanceSummary({ summary }: BalanceSummaryProps) {
+export function BalanceSummary({ summary, currency }: BalanceSummaryProps) {
   return (
     <section className="card">
       <h2>Balances</h2>
@@ -14,7 +16,7 @@ export function BalanceSummary({ summary }: BalanceSummaryProps) {
             <span>{balance.member}</span>
             <strong className={Number(balance.amount) >= 0 ? "positive" : "negative"}>
               {Number(balance.amount) >= 0 ? "gets back " : "owes "}
-              {Math.abs(Number(balance.amount)).toFixed(2)}
+              {formatCurrency(Math.abs(Number(balance.amount)), currency)}
             </strong>
           </li>
         ))}
