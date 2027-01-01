@@ -1,5 +1,4 @@
 import type { CurrencyCode, Settlement } from "../types";
-import { formatCurrency } from "../utils/currency";
 
 interface SettlementListProps {
   settlements: Settlement[];
@@ -13,10 +12,34 @@ export function SettlementList({ settlements, currency }: SettlementListProps) {
       {settlements.length ? (
         <ul className="settlement-list">
           {settlements.map((settlement, index) => (
-            <li key={`${settlement.payer}-${settlement.recipient}-${index}`}>
-              <strong>{settlement.payer}</strong> pays{" "}
-              <strong>{settlement.recipient}</strong>{" "}
-              <strong>{formatCurrency(settlement.amount, currency)}</strong>
+            <li
+              className="settlement-row"
+              key={`${settlement.payer}-${settlement.recipient}-${index}`}
+            >
+              <span className="settlement-person">
+                <span
+                  aria-hidden="true"
+                  className={`avatar avatar-tone-${index % 4}`}
+                >
+                  {settlement.payer.trim().slice(0, 1).toLocaleUpperCase()}
+                </span>
+                <strong>{settlement.payer}</strong>
+              </span>
+              <span aria-label="pays" className="settlement-arrow">
+                →
+              </span>
+              <span className="settlement-person">
+                <span
+                  aria-hidden="true"
+                  className={`avatar avatar-tone-${(index + 1) % 4}`}
+                >
+                  {settlement.recipient.trim().slice(0, 1).toLocaleUpperCase()}
+                </span>
+                <strong>{settlement.recipient}</strong>
+              </span>
+              <strong className="settlement-amount">
+                {Number(settlement.amount).toFixed(2)} {currency}
+              </strong>
             </li>
           ))}
         </ul>

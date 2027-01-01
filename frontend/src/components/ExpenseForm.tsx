@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from "react";
-import type { Group } from "../types";
+import type { Expense, Group } from "../types";
 
 interface ExpenseFormProps {
   group: Group;
+  initialExpense?: Expense;
+  onCancel?: () => void;
   onSubmit: (expense: {
     group_id: number;
     description: string;
@@ -12,11 +14,20 @@ interface ExpenseFormProps {
   }) => Promise<void>;
 }
 
-export function ExpenseForm({ group, onSubmit }: ExpenseFormProps) {
-  const [description, setDescription] = useState("");
-  const [amount, setAmount] = useState("");
-  const [paidBy, setPaidBy] = useState(group.members[0] ?? "");
-  const [participants, setParticipants] = useState(group.members);
+export function ExpenseForm({
+  group,
+  initialExpense,
+  onCancel,
+  onSubmit,
+}: ExpenseFormProps) {
+  const [description, setDescription] = useState(initialExpense?.description ?? "");
+  const [amount, setAmount] = useState(initialExpense?.amount ?? "");
+  const [paidBy, setPaidBy] = useState(
+    initialExpense?.paid_by ?? group.members[0] ?? "",
+  );
+  const [participants, setParticipants] = useState(
+    initialExpense?.participants ?? group.members,
+  );
   const [error, setError] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -73,7 +84,10 @@ export function ExpenseForm({ group, onSubmit }: ExpenseFormProps) {
       <fieldset>
         <legend>Split between</legend>
         {group.members.map((member) => (
-          <label className="check-label" key={member}>
+          <label
+            className={`check-label ${participants.includes(member) ? "selected" : ""}`}
+            key={member}
+          >
             <input
               type="checkbox"
               checked={participants.includes(member)}
@@ -90,9 +104,16 @@ export function ExpenseForm({ group, onSubmit }: ExpenseFormProps) {
         ))}
       </fieldset>
       {error && <p className="error">{error}</p>}
-      <button type="submit" disabled={!participants.length}>
-        Save expense
-      </button>
+      <div className="form-actions">
+        <button type="submit" disabled={!participants.length}>
+          {initialExpense ? "Save changes" : "Save expense"}
+        </button>
+        {onCancel && (
+          <button className="text-button" type="button" onClick={onCancel}>
+            Cancel
+          </button>
+        )}
+      </div>
     </form>
   );
 }

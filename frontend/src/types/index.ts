@@ -18,6 +18,16 @@ export interface Group {
   currency: CurrencyCode;
 }
 
+export interface User {
+  id: number;
+  username: string;
+}
+
+export interface GroupAccess {
+  owner: User;
+  collaborators: User[];
+}
+
 export interface Expense {
   id: number;
   group_id: number;
@@ -26,6 +36,11 @@ export interface Expense {
   paid_by: string;
   participants: string[];
 }
+
+export type ExpenseInput = Pick<
+  Expense,
+  "description" | "amount" | "paid_by" | "participants"
+>;
 
 export interface Balance {
   member: string;
