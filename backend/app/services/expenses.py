@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.models import Expense
 from app.repositories import expenses, groups
 from app.schemas.summary import Balance, GroupSummary
+from app.schemas.currency import CurrencyCode
 from app.services.debt_simplifier import simplify_debts
 
 
@@ -53,6 +54,7 @@ def summarize_group(db: Session, group_id: int) -> GroupSummary:
     }
     return GroupSummary(
         group_id=group_id,
+        currency=CurrencyCode(group.currency),
         balances=[Balance(member=name, amount=amount) for name, amount in balances.items()],
         settlements=simplify_debts(balances),
     )

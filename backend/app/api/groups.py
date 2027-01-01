@@ -11,7 +11,12 @@ router = APIRouter(prefix="/api/groups", tags=["groups"])
 
 @router.post("", response_model=GroupRead, status_code=201)
 def post_group(payload: GroupCreate, db: Session = Depends(get_db)) -> GroupRead:
-    return create_group(db, name=payload.name, members=payload.members)
+    return create_group(
+        db,
+        name=payload.name,
+        members=payload.members,
+        currency=payload.currency,
+    )
 
 
 @router.get("", response_model=list[GroupRead])

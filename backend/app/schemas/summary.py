@@ -2,6 +2,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel
 
+from app.schemas.currency import CurrencyCode
+
 
 class Balance(BaseModel):
     member: str
@@ -16,5 +18,6 @@ class Settlement(BaseModel):
 
 class GroupSummary(BaseModel):
     group_id: int
+    currency: CurrencyCode
     balances: list[Balance]
     settlements: list[Settlement]

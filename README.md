@@ -1,6 +1,8 @@
 # Logowe
 
 A small shared-expense starter with a FastAPI API and React/TypeScript frontend.
+Each group uses one currency: USD, EUR, PLN, or UAH. Currency conversion is not
+performed.
 
 ## Requirements
 
@@ -16,6 +18,7 @@ cd backend
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+alembic upgrade head
 uvicorn app.main:app --reload
 ```
 

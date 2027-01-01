@@ -10,3 +10,9 @@ class Group(Base):
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     name: Mapped[str] = mapped_column(String(120), nullable=False)
     members: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    currency: Mapped[str] = mapped_column(
+        String(3),
+        nullable=False,
+        default="USD",
+        server_default="USD",
+    )

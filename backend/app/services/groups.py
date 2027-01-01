@@ -3,9 +3,16 @@ from sqlalchemy.orm import Session
 
 from app.models import Group
 from app.repositories import groups
+from app.schemas.currency import CurrencyCode
 
 
-def create_group(db: Session, *, name: str, members: list[str]) -> Group:
+def create_group(
+    db: Session,
+    *,
+    name: str,
+    members: list[str],
+    currency: CurrencyCode = CurrencyCode.USD,
+) -> Group:
     cleaned_name = name.strip()
     if not cleaned_name:
         raise HTTPException(status_code=422, detail="A group must have a name.")
@@ -15,4 +22,9 @@ def create_group(db: Session, *, name: str, members: list[str]) -> Group:
             status_code=422,
             detail="A group must have at least one named member.",
         )
-    return groups.create(db, name=cleaned_name, members=cleaned_members)
+    return groups.create(
+        db,
+        name=cleaned_name,
+        members=cleaned_members,
+        currency=currency.value,
+    )

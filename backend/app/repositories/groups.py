@@ -4,8 +4,14 @@ from sqlalchemy.orm import Session
 from app.models import Group
 
 
-def create(db: Session, *, name: str, members: list[str]) -> Group:
-    group = Group(name=name, members=members)
+def create(
+    db: Session,
+    *,
+    name: str,
+    members: list[str],
+    currency: str,
+) -> Group:
+    group = Group(name=name, members=members, currency=currency)
     db.add(group)
     db.commit()
     db.refresh(group)

@@ -1,5 +1,6 @@
 from collections.abc import Generator
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
@@ -47,6 +48,7 @@ def test_group_expense_and_summary_flow() -> None:
         json={"name": "Weekend", "members": ["Alex", "Blair"]},
     )
     assert group_response.status_code == 201
+    assert group_response.json()["currency"] == "USD"
     group_id = group_response.json()["id"]
 
     expense_response = client.post(
@@ -63,9 +65,30 @@ def test_group_expense_and_summary_flow() -> None:
 
     summary = client.get(f"/api/groups/{group_id}/summary")
     assert summary.status_code == 200
+    assert summary.json()["currency"] == "USD"
     assert summary.json()["settlements"] == [
         {"payer": "Blair", "recipient": "Alex", "amount": "15.00"}
     ]
+
+
+@pytest.mark.parametrize("currency", ["USD", "EUR", "PLN", "UAH"])
+def test_group_supports_selected_currency(currency: str) -> None:
+    response = client.post(
+        "/api/groups",
+        json={"name": "Trip", "members": ["Alex"], "currency": currency},
+    )
+
+    assert response.status_code == 201
+    assert response.json()["currency"] == currency
+
+
+def test_group_rejects_unsupported_currency() -> None:
+    response = client.post(
+        "/api/groups",
+        json={"name": "Trip", "members": ["Alex"], "currency": "CAD"},
+    )
+
+    assert response.status_code == 422
 
 
 def test_rejects_non_member_payer() -> None:
